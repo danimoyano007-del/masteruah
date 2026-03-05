@@ -1,0 +1,66 @@
+git clone https://github.com/danimoyano007/masteruah.git
+cd masteruah
+
+touch README.md
+
+git add README.md
+git commit -m "commit inicial"
+
+git push origin master
+
+touch 1.txt
+git add 1.txt
+git commit -m "Añadido fichero 1.txt"
+
+git tag v0.1
+
+git push origin master
+git push origin v0.1
+
+git checkout -b v0.2
+
+touch 2.txt
+git add 2.txt
+git commit -m "Añadido fichero 2.txt en rama v0.2"
+
+git push origin v0.2
+
+git checkout master
+git merge v0.2
+
+echo "Hola" > 1.txt
+git add 1.txt
+git commit -m "Añadido Hola en 1.txt"
+
+git checkout v0.2
+
+echo "Adios" > 1.txt
+git add 1.txt
+git commit -m "Añadido Adios en 1.txt"
+
+git checkout master
+git merge v0.2
+
+git branch --merged
+git branch --no-merged
+
+Se produce un conflicto en el archivo 1.txt con el siguiente contenido:
+
+Adios
+
+v0.2
+
+El conflicto se resuelve dejando el siguiente contenido en el archivo:
+
+Hola
+Adios
+
+git add 1.txt
+git commit -m "Conflicto resuelto"
+
+git tag v0.2
+git push origin v0.2
+
+git branch -d v0.2
+
+git log --oneline --decorate --graph --all
